@@ -195,10 +195,14 @@ put its parent on the Python import path. Install the runtime dependencies
 listed in `requirements.txt`. An unbuilt checkout reports `__version__` as
 `"unknown"` until a build generates `_version.py`.
 
-Maintainers use Python 3.11+ and the
-[IonBus Build release guide](https://github.com/ionbus/ionbus_build#build-and-publish).
-The first release on this branch needs an explicit version because the
-existing release tags are outside its history.
+For a new release, follow the [IonBus Build release guide](https://github.com/ionbus/ionbus_build#build-and-publish).
+From the repository root on Python 3.11+, preview the release with
+`ionbus-build release all --tag --push --dry-run`. When ready to build,
+publish to Conda and PyPI, and push the release tag, run
+
+```bash
+ionbus-build release all --tag --push
+```
 
 ## Architecture
 
