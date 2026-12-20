@@ -180,26 +180,25 @@ assert result["timestamp"].tzinfo is not None        # ✓ Always timezone-aware
 
 ## Installation
 
-**Required:**
-```bash
-pip install duckdb pandas pyarrow
-```
-
-Or with conda:
-```bash
-conda install -c conda-forge duckdb pandas pyarrow
-```
-
-**For Python < 3.11:**
-```bash
-pip install backports.strenum
-```
-
-Or with conda:
+Fast Persist runs on Python 3.9 or later. Install from PyPI or Conda.
 
 ```bash
-conda install -c conda-forge backports.strenum
+python -m pip install ionbus-fast-persist
 ```
+
+```bash
+conda install -c ionbus -c conda-forge ionbus-fast-persist
+```
+
+For a Git submodule, keep the directory name `ionbus_fast_persist` and
+put its parent on the Python import path. Install the runtime dependencies
+listed in `requirements.txt`. An unbuilt checkout reports `__version__` as
+`"unknown"` until a build generates `_version.py`.
+
+Maintainers use Python 3.11+ and the
+[IonBus Build release guide](https://github.com/ionbus/ionbus_build#build-and-publish).
+The first release on this branch needs an explicit version because the
+existing release tags are outside its history.
 
 ## Architecture
 

@@ -1,5 +1,5 @@
 {% set name = "ionbus-fast-persist" %}
-{% set version = environ.get('GIT_DESCRIBE_TAG', '0.0.0') %}
+{% set version = environ["IONBUS_BUILD_VERSION_IONBUS_FAST_PERSIST"] %}
 
 package:
   name: {{ name|lower }}
@@ -15,20 +15,25 @@ build:
 
 requirements:
   host:
-    - python >=3.9,<3.14
+    - python >=3.11,<3.14
     - pip
-    - setuptools
+    - setuptools >=71
+    - wheel
+    - ionbus-build >=0.0.1.0,<2
   run:
     - python >=3.9,<3.14
     - duckdb >=0.10
     - ionbus-utils
     - pandas <3.0.0
     - pyarrow >=16.0.1
-    - backports.strenum >=0.4.1  # [py<311]
+    # A noarch build also runs on Python 3.9 and 3.10.
+    - backports.strenum >=0.4.1
 
 test:
   imports:
     - ionbus_fast_persist
+  commands:
+    - python -c "import ionbus_fast_persist as fp; assert fp.__version__ == '{{ version }}'"
 
 about:
   home: https://github.com/ionbus/ionbus_fast_persist
