@@ -1,8 +1,8 @@
 # cSpell: disable
 
 [build-system]
-requires = ["setuptools>=84", "wheel", "ionbus-build>=1.0.2.0,<2"]
-build-backend = "setuptools.build_meta"
+requires = ["setuptools>=84", "wheel", "ionbus-build>=1.1.0.0,<2"]
+build-backend = "ionbus_build.backend"
 
 [project]
 name = "ionbus-fast-persist"
@@ -12,15 +12,19 @@ authors = [
 description = "High-performance Python persistence layers using WAL and DuckDB"
 readme = "readme_pip.md"
 requires-python = ">=3.9"
+license = "MIT"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-dynamic = ["dependencies", "version"]
-
-[tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
+dynamic = ["version"]
+dependencies = [
+    "duckdb>=0.10",
+    "ionbus-utils",
+    "pandas",
+    "pyarrow>=16.0.1",
+    "backports.strenum>=0.4.1; python_version < \"3.11\"",
+]
 
 [project.urls]
 Repository = "https://github.com/ionbus/ionbus_fast_persist"
@@ -31,6 +35,15 @@ anaconda_user = "ionbus"
 include_readmes = true
 exclude_directories = ["tests"]
 include_files = ["*.md", "images/*.png"]
+
+[tool.ionbus-build.conda]
+check_version = true
+summary = "High-performance Python persistence using WAL and DuckDB"
+description = """
+High-performance Python persistence layers using Write-Ahead Logs (WAL)
+and DuckDB. Provides two storage solutions: WALDuckDBStorage for date-based
+storage isolation and CollectionFastPersist for collection-based organization.
+"""
 
 [tool.pylint.main]
 

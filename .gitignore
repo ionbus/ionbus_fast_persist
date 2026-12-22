@@ -35,3 +35,13 @@ crash_*
 extra_*
 _version.py 
 build 
+
+# Generated build and test files
+/conda-bld/
+*.conda
+*.tar.bz2
+/MANIFEST
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store

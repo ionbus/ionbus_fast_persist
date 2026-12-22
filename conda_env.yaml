@@ -1,7 +1,7 @@
 name: py311_ionbus
 channels:
-  - ionbus
   - conda-forge
+  - ionbus
   - defaults
 dependencies:
   - typing_extensions
@@ -12,9 +12,9 @@ dependencies:
   - pydantic
   - build
   - setuptools>=84
-  - ionbus-build>=1.0.2.0,<2
+  - ionbus-build-release
   - polars
-  - duckdb
+  - python-duckdb
   - wheel
   - pyarrow
   - packaging
