@@ -1,5 +1,5 @@
 duckdb>=0.10
 ionbus-utils
-pandas<3
+pandas
 pyarrow>=16.0.1
 backports.strenum>=0.4.1; python_version < "3.11"

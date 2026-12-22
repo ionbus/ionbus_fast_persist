@@ -1,7 +1,7 @@
 # cSpell: disable
 
 [build-system]
-requires = ["setuptools>=71", "wheel", "ionbus-build>=0.0.1.0,<2"]
+requires = ["setuptools>=84", "wheel", "ionbus-build>=1.0.2.0,<2"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -26,7 +26,11 @@ dependencies = {file = ["requirements.txt"]}
 Repository = "https://github.com/ionbus/ionbus_fast_persist"
 
 [tool.ionbus-build]
-profile = "ionbus"
+conda_channels = ["conda-forge", "ionbus"]
+anaconda_user = "ionbus"
+include_readmes = true
+exclude_directories = ["tests"]
+include_files = ["*.md", "images/*.png"]
 
 [tool.pylint.main]
 

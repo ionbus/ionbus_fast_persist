@@ -3,46 +3,44 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import site
 from pathlib import Path
+
+import pandas as pd
 
 parent_dir = Path(__file__).parent.parent.parent
 site.addsitedir(str(parent_dir))
 
 from ionbus_fast_persist import parse_timestamp
+from ionbus_fast_persist.fast_persist_common import (
+    normalize_datetime_fields,
+    serialize_to_json,
+)
+
+
+def test_pandas_timestamps() -> None:
+    """Preserve timestamp precision and offsets through JSON storage."""
+    naive = pd.Timestamp("2025-01-15 10:30:00.123456")
+    aware = pd.Timestamp("2025-01-15 10:30:00-05:00")
+    assert parse_timestamp(naive) == naive.tz_localize("UTC")
+    assert parse_timestamp(aware) == aware
+    data = {"timestamps": [naive, aware]}
+    restored = normalize_datetime_fields(json.loads(serialize_to_json(data)))
+    assert restored["timestamps"] == [naive.tz_localize("UTC"), aware]
+    assert restored["timestamps"][1].utcoffset() == dt.timedelta(hours=-5)
+
+
+def test_iso_timestamps() -> None:
+    """Honor explicit offsets and assume UTC for naive ISO strings."""
+    utc = dt.datetime(2025, 1, 15, 10, 30, tzinfo=dt.timezone.utc)
+    assert parse_timestamp("2025-01-15T10:30:00") == utc
+    assert parse_timestamp("2025-01-15T10:30:00Z") == utc
+    offset = parse_timestamp("2025-01-15T10:30:00-05:00")
+    assert offset == utc + dt.timedelta(hours=5)
+    assert offset.utcoffset() == dt.timedelta(hours=-5)
+
 
 if __name__ == "__main__":
-    print("Testing parse_timestamp timezone handling...")
-    print("=" * 60)
-
-    # Test with timezone
-    ts_with_tz = "2025-01-15T10:30:00-05:00"
-    result1 = parse_timestamp(ts_with_tz)
-    print(f"\nWith TZ: {result1}")
-    print(f"  tzinfo: {result1.tzinfo}")
-
-    # Test without timezone (should assume UTC)
-    ts_no_tz = "2025-01-15T10:30:00"
-    result2 = parse_timestamp(ts_no_tz)
-    print(f"\nWithout TZ: {result2}")
-    print(f"  tzinfo: {result2.tzinfo}")
-
-    # Test with Z (should convert to UTC)
-    ts_with_z = "2025-01-15T10:30:00Z"
-    result3 = parse_timestamp(ts_with_z)
-    print(f"\nWith Z: {result3}")
-    print(f"  tzinfo: {result3.tzinfo}")
-
-    # Verify
-    print("\n" + "=" * 60)
-    if result2.tzinfo == dt.timezone.utc:
-        print("[OK] SUCCESS: Naive timestamp assumed UTC!")
-    else:
-        print(f"[FAIL] FAILED: Expected UTC, got {result2.tzinfo}")
-
-    if result3.tzinfo == dt.timezone.utc:
-        print("[OK] SUCCESS: Z converted to UTC!")
-    else:
-        print(f"[FAIL] FAILED: Expected UTC, got {result3.tzinfo}")
-
-    print("\nTest complete!")
+    test_pandas_timestamps()
+    test_iso_timestamps()

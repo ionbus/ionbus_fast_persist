@@ -17,14 +17,14 @@ requirements:
   host:
     - python >=3.11,<3.14
     - pip
-    - setuptools >=71
+    - setuptools >=84
     - wheel
-    - ionbus-build >=0.0.1.0,<2
+    - ionbus-build >=1.0.2.0,<2
   run:
     - python >=3.9,<3.14
     - duckdb >=0.10
     - ionbus-utils
-    - pandas <3.0.0
+    - pandas
     - pyarrow >=16.0.1
     # A noarch build also runs on Python 3.9 and 3.10.
     - backports.strenum >=0.4.1

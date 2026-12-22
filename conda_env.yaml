@@ -5,14 +5,14 @@ channels:
   - defaults
 dependencies:
   - typing_extensions
-  - pandas[version='<3.0.0']
+  - pandas
   - pyyaml
   - cryptography
   - requests
   - pydantic
   - build
-  - setuptools>=71
-  - ionbus-build>=0.0.1.0,<2
+  - setuptools>=84
+  - ionbus-build>=1.0.2.0,<2
   - polars
   - duckdb
   - wheel
